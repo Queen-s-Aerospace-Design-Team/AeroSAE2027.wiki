@@ -8,7 +8,7 @@ This page holds links to external resources we have personally found useful. Do 
 ## Linux:
 - [What is Linux?](https://www.linux.com/what-is-linux/) - Introduction to Linux
 - [Video about Linux](https://www.youtube.com/watch?v=D6phozWrMcg) - Short video introducing Linux
-- [Linux Commands](https://www.geeksforgeeks.org/linux-unix/basic-linux-commands/) - Some useful Linux commands
+- [Linux Commands](https://www.geeksforgeeks.org/linux-unix/basic-linux-commands/) - Some useful Linux commands (focus on commands 1-9, 14)
 
 ## PX4
 - [PX4 Docs](https://docs.px4.io/main/en/development/development) - PX4s general development guide
