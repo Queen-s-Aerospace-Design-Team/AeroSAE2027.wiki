@@ -1,0 +1,28 @@
+# Resources
+ 
+This page holds links to external resources we have personally found useful. Do not feel like you need to know everything on this page! This is here for you when it is needed, not as prerequisite knowledge.
+
+## Docker:
+[Docker Docs](https://docs.docker.com/) - general docs + chatbot to ask about any Docker stuff
+
+## Linux:
+[What is Linux?](https://www.linux.com/what-is-linux/) - Introduction to Linux
+[Video about Linux](https://www.youtube.com/watch?v=D6phozWrMcg) - Short video introducing Linux
+[Linux Commands](https://www.geeksforgeeks.org/linux-unix/basic-linux-commands/) - Some useful Linux commands
+
+## PX4
+[PX4 Docs](https://docs.px4.io/main/en/development/development) - PX4s general development guide
+
+## Robot Operating System(ROS)
+[ROS Website](https://www.ros.org/) - General ROS landing page
+[Video about ROS](https://www.youtube.com/watch?v=7TVWlADXwRw) - Good ROS introduction
+
+## Computer Vision (CV)
+[YOLO Object Detection](https://blog.roboflow.com/yolo-object-detection/) - Good introduction to Computer Vision. There is a lot of unneeded jargon about how CV model architecture and the history of CV models, do not worry about these details.
+[How to Train a YOLO Model?](https://blog.roboflow.com/yolo-training/) - Introduction to training a model
+[StereoLabs Docs](https://www.stereolabs.com/docs) - Docs for development using a ZED camera
+[DBSCAN Clustering Video](http://youtube.com/watch?v=RDZUdRSDOok) - Great video explaining the DBSCAN clustering algorithm
+
+
+
+
