@@ -4,7 +4,7 @@ Welcome to the AeroSAE2027 software wiki. For getting your dev environment set u
  
 ## Pages
 - [Resources](https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Resources) - Holds external resources we've found helpful
-- [Useful Commands(https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Useful-Commands) - Commands we've found useful
+- [Useful Commands](https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Useful-Commands) - Commands we've found useful
 
  
 *Have something worth documenting that isn't covered here? Let one of the execs know!*
