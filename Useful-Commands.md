@@ -34,26 +34,26 @@ An executable name is the label you assign to a specific node. It does NOT neces
 
 Declared in the packages **setup.py** file, in the **entry_points** dictionary
 
-'''
+```
 entry_points={
     'console_scripts': [
         'my_node_name = my_package.my_file:main',
     ],
 },
-'''
+```
 **`my_node_name`** is the executable name
 
 ### C++ Packages
 
 Declare in the packages **CMakeLists.txt file**
 
-'''
+```
 add_executable(my_node_name src/my_file.cpp)
 
 install(TARGETS
   my_node_name
   DESTINATION lib/${PROJECT_NAME})
-'''
+```
 
 **`add_executable(my_node_name src/my_file.cpp)`** compiles my_file.cpp into an executable named my_node_name
 The **`install(...)`** block is what makes **`my_node_name`** actually discoverable by **`ros2 run`**. This step trips people up most, since the code compiles fine without it, but **`ros2 run`** comes back with "executable not found"
