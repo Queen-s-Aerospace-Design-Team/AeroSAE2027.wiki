@@ -21,3 +21,7 @@ OR
 ```bash
 sros # an alias for 'source install/setup.sh'
 ```
+
+# Running a node
+
+1. Ensure you have built the package that contains the nodes you are trying to run. 
