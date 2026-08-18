@@ -1,5 +1,3 @@
-# Common sources of pain
-
 # Building your ROS packages with `colcon build`
 
 Every time you edit or create new ROS packages, you must build them using **`colcon build`**. Once again, ROS packages are held in the `src` directory under `AeroSAE2027/ros_ws` and `colcon build` will build all packages under the `src` directory from which you called it. Navigate to your ROS workspace directory and run:
