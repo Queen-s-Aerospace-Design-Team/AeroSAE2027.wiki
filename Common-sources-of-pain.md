@@ -1,5 +1,4 @@
-# Useful Commands
-Commands we've found to be useful.
+# Common sources of pain
 
 # Building your ROS packages with `colcon build`
 
