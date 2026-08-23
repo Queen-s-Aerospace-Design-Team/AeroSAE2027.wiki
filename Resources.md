@@ -14,7 +14,7 @@ This page holds links to external resources we have personally found useful. Do 
 ## PX4
 - [PX4 Docs](https://docs.px4.io/main/en/development/development) - PX4s general development guide
 
-## Robot Operating System(ROS)
+## Robot Operating System (ROS)
 - [ROS2 Jazzy Docs](https://docs.ros.org/en/jazzy/index.html) - ROS docs
 - [Video about ROS](https://www.youtube.com/watch?v=7TVWlADXwRw) - Good ROS introduction
 
