@@ -19,7 +19,7 @@ This page holds links to external resources we have personally found useful. Do 
 - [Video about ROS](https://www.youtube.com/watch?v=7TVWlADXwRw) - Good ROS introduction
 
 ## Computer Vision (CV)
-- [First Principles of Computer Vision](https://www.youtube.com/watch?v=iEGvWcHsf0E&list=PL2zRqk16wsdoz4eycyq7EmeV2KpE6JN76) - Short Youtube series
+- [First Principles of Computer Vision](https://www.youtube.com/watch?v=iEGvWcHsf0E&list=PL2zRqk16wsdoz4eycyq7EmeV2KpE6JN76) - Youtube series on CV 
 - [YOLO Object Detection](https://blog.roboflow.com/yolo-object-detection/) - Good introduction to Computer Vision. There is a lot of unneeded jargon about how CV model architecture and the history of CV models, do not worry about these details.
 - [How to Train a YOLO Model?](https://blog.roboflow.com/yolo-training/) - Introduction to training a model
 - [StereoLabs Docs](https://www.stereolabs.com/docs) - Docs for development using a ZED camera
