@@ -24,6 +24,7 @@ This page holds links to external resources we have personally found useful. Do 
 - [How to Train a YOLO Model?](https://blog.roboflow.com/yolo-training/) - Introduction to training a model
 - [StereoLabs Docs](https://www.stereolabs.com/docs) - Docs for development using a ZED camera
 - [DBSCAN Clustering Video](http://youtube.com/watch?v=RDZUdRSDOok) - Great video explaining the DBSCAN clustering algorithm
+- [Steps to CV Project](https://docs.ultralytics.com/guides/steps-of-a-cv-project) - Article/Video explaining how to take on a CV project
 
 
 
