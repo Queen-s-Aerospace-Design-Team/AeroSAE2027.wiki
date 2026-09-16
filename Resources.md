@@ -1,7 +1,9 @@
 This page holds links to external resources we have personally found useful. Do not feel like you need to know everything on this page! This is here for you when it is needed, not as prerequisite knowledge.
 
-## Git:
+## Git/GitHub:
 - [Git commands](https://git-scm.com/cheat-sheet) - Git commands
+- [What is GitHub](https://www.youtube.com/watch?v=w3jLJU7DT5E) - Learn about GitHub!
+- [What is the difference between Git and GitHub?](https://www.geeksforgeeks.org/git/git-vs-github/) - Differences and similarities with Git and GitHub
 
 ## Docker:
 - [Docker Docs](https://docs.docker.com/) - general docs + chatbot to ask about any Docker stuff
