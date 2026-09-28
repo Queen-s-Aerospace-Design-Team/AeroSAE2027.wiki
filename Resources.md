@@ -23,12 +23,7 @@ This page holds links to external resources we have personally found useful. Do 
 ## Computer Vision (CV)
 - [Detection of Aruco Markers](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html) - OpenCV docs 
 - [First Principles of Computer Vision](https://www.youtube.com/watch?v=iEGvWcHsf0E&list=PL2zRqk16wsdoz4eycyq7EmeV2KpE6JN76) - Youtube series on CV 
-- [YOLO Object Detection](https://blog.roboflow.com/yolo-object-detection/) - Good introduction to Computer Vision. There is a lot of unneeded jargon about how CV model architecture and the history of CV models, do not worry about these details.
-- [How to Train a YOLO Model?](https://blog.roboflow.com/yolo-training/) - Introduction to training a model
-- [StereoLabs Docs](https://www.stereolabs.com/docs) - Docs for development using a ZED camera
-- [DBSCAN Clustering Video](http://youtube.com/watch?v=RDZUdRSDOok) - Great video explaining the DBSCAN clustering algorithm
 - [Steps to CV Project](https://docs.ultralytics.com/guides/steps-of-a-cv-project) - Article/Video explaining how to take on a CV project
-- [SAHI (Slicing Aided Hyper Inference)](https://docs.ultralytics.com/guides/sahi-tiled-inference) - Concept Overview
 
 
 
