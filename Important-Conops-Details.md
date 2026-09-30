@@ -1,5 +1,3 @@
-# Important Conops Details
- 
 A need-to-know summary of the competition rules and scoring that actually shape what we're building, to get the picture without reading the full Conops.
  
 ## Mission at a Glance
