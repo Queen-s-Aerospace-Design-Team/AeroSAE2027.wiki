@@ -27,6 +27,14 @@ Follow the above steps to build packages. Make sure you've run **`source install
 
 An executable name is the label you assign to a specific node. It does NOT necessarily match the node file name! It is set differently in Python and C++ packages.
 
+### Running a new terminal inside the Dev Container
+If you'd like to open a new terminal that is inside the dev container, run this command
+```
+docker exec -it qadt-devcontainer zsh
+```
+You'll then see `qadt -> ~/AeroSAE2027` indicating you're inside the dev container.
+Note you can also just click the + button in vscode to open a new terminal inside the container.
+
 ### Python Packages
 
 Declared in the packages **setup.py** file, in the **entry_points** dictionary
