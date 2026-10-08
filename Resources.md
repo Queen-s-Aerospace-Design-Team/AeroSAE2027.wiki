@@ -21,6 +21,7 @@ This page holds links to external resources we have personally found useful. Do 
 - [Video about ROS](https://www.youtube.com/watch?v=7TVWlADXwRw) - Good ROS introduction
 
 ## Computer Vision (CV)
+- [What are AprilTags?](https://docs.wpilib.org/en/stable/docs/software/vision-processing/apriltag/apriltag-intro.html) - AprilTag info
 - [Detection of Aruco Markers](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html) - OpenCV docs 
 - [First Principles of Computer Vision](https://www.youtube.com/watch?v=iEGvWcHsf0E&list=PL2zRqk16wsdoz4eycyq7EmeV2KpE6JN76) - Youtube series on CV 
 - [Steps to CV Project](https://docs.ultralytics.com/guides/steps-of-a-cv-project) - Article/Video explaining how to take on a CV project
