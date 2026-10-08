@@ -26,6 +26,14 @@ This page holds links to external resources we have personally found useful. Do 
 - [First Principles of Computer Vision](https://www.youtube.com/watch?v=iEGvWcHsf0E&list=PL2zRqk16wsdoz4eycyq7EmeV2KpE6JN76) - Youtube series on CV 
 - [Steps to CV Project](https://docs.ultralytics.com/guides/steps-of-a-cv-project) - Article/Video explaining how to take on a CV project
 
+## Telemetry
+- [Mavlink Developer Guide](https://mavlink.io/en/)
+- [PX4 uORB Message Reference](https://docs.px4.io/main/en/msg_docs/index)
+
+## Simulation
+- [PX4 Gazebo Simulation](https://docs.px4.io/main/en/sim_gazebo_gz/)
+- [Getting Started with Gazebo](https://gazebosim.org/docs/latest/getstarted/)
+
 
 
 
