@@ -51,4 +51,4 @@ A scored Design Report is mandatory. Teams must submit it, and have it scored, a
 - The report must be original work for this year. Reused material is acceptable only if cited.
 - Plagiarism can lead to a zero report score and ineligibility for awards.
 - Professionals may not make design decisions or contribute to the report, drawings, or construction (Section 1.7).
-- Design changes after submission require an Engineering Change Request (ECR) at least one week before the event (East: 02/26/2027, West: 04/02/2027).
+- Design changes after submission require an Engineering Change Request (ECR) at least one week before the event (East: 02/26/2027).
