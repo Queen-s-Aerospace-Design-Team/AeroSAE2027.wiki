@@ -5,7 +5,7 @@ Welcome to the AeroSAE2027 software wiki. For getting your dev environment set u
 ## Pages
 - [Resources](https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Resources) - Holds external resources we've found helpful
 - [Important Conops Details](https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Important-Conops-Details) - Summary of relevant competition info
-- [Competition Report Summary](https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Competition-Report-Summary) - Summary of what the competition report should contain
+- [Competition Report Summary](https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Competition-Report-Summary) - Summary of what the competition report requirements
 - [Common Sources of Pain](https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Common-sources-of-pain) - Issues often faced
 
  
