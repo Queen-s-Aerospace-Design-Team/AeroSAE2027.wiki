@@ -71,9 +71,28 @@ All are in the [MAVLink common message set](https://mavlink.io/en/messages/commo
 - [ROS 2 topics concept page](https://docs.ros.org/en/rolling/Concepts/Basic/About-Topics.html) (Rolling docs; use the page for our ROS 2 version)
 
 ## Simulation
-- [PX4 Gazebo Simulation](https://docs.px4.io/main/en/sim_gazebo_gz/)
-- [Getting Started with Gazebo](https://gazebosim.org/docs/latest/getstarted/)
-
+### Gazebo
+- [Gazebo Sim library](https://gazebosim.org/libs/sim/)
+- [Gazebo documentation](https://gazebosim.org/docs)
+- [Gazebo Sim tutorials](https://gazebosim.org/api/sim/9/tutorials.html)
+- [Gazebo camera sensor example](https://gazebosim.org/api/sensors/9/boundingbox_camera.html)
+### PX4
+- [PX4 simulation overview](https://docs.px4.io/main/en/simulation)
+- [PX4 Gazebo vehicles](https://docs.px4.io/main/en/sim_gazebo_gz/vehicles.html)
+- [PX4 multi-vehicle simulation](https://docs.px4.io/main/en/sim_gazebo_gz/multi_vehicle_simulation)
+- [PX4 releases](https://github.com/PX4/PX4-Autopilot/releases)
+- [ARK ARKV6X-RT flight controller](https://docs.px4.io/main/en/flight_controller/ark_v6xrt)
+### ROS 2
+- [PX4 ROS 2 user guide](https://docs.px4.io/main/en/ros2/user_guide)
+- [PX4 ROS 2 offboard control example](https://docs.px4.io/main/en/ros2/offboard_control)
+- [px4_msgs](https://github.com/PX4/px4_msgs)
+- [px4_ros_com](https://github.com/PX4/px4_ros_com)
+- [Micro XRCE-DDS Agent](https://github.com/eProsima/Micro-XRCE-DDS-Agent)
+- [ros_gz (ROS 2 and Gazebo bridge)](https://github.com/gazebosim/ros_gz)
+- [gz_ros2_control](https://control.ros.org/master/doc/gz_ros2_control/doc/index.html)
+### MATLAB
+- [MathWorks SAE Aero Design page](https://www.mathworks.com/academia/student-competitions/sae-aero-design.html)
+- [MathWorks global competition winners](https://www.mathworks.com/academia/students/competitions/global-competitions/winners.html)
 
 
 
