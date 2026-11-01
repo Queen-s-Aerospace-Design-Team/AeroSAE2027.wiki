@@ -20,11 +20,25 @@ This page holds links to external resources we have personally found useful. Do 
 - [ROS2 Jazzy Docs](https://docs.ros.org/en/jazzy/index.html) - ROS docs
 - [Video about ROS](https://www.youtube.com/watch?v=7TVWlADXwRw) - Good ROS introduction
 
-## Computer Vision (CV)
-- [What are AprilTags?](https://docs.wpilib.org/en/stable/docs/software/vision-processing/apriltag/apriltag-intro.html) - AprilTag info
-- [Detection of Aruco Markers](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html) - OpenCV docs 
-- [First Principles of Computer Vision](https://www.youtube.com/watch?v=iEGvWcHsf0E&list=PL2zRqk16wsdoz4eycyq7EmeV2KpE6JN76) - Youtube series on CV 
-- [Steps to CV Project](https://docs.ultralytics.com/guides/steps-of-a-cv-project) - Article/Video explaining how to take on a CV project
+## Perception
+### AprilTags
+- [Tag images (apriltag-imgs)](https://github.com/AprilRobotics/apriltag-imgs)
+- [Detector library (apriltag)](https://github.com/AprilRobotics/apriltag)
+- [AprilTag project page and background](https://april.eecs.umich.edu/software/apriltag)
+- [WPILib AprilTag intro](https://docs.wpilib.org/en/stable/docs/software/vision-processing/apriltag/apriltag-intro.html) (a plain explanation)
+- [OpenCV ArUco/AprilTag detection tutorial](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html)
+
+### Camera and calibration
+- [OpenCV camera calibration](https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html)
+- [ROS camera_calibration package (image_pipeline)](https://github.com/ros-perception/image_pipeline) (the ROS 2 way to calibrate)
+- [Camera Module 3 specs](https://www.raspberrypi.com/products/camera-module-3/) (for the real camera)
+- [Connecting a camera to the Pi 5](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#install-a-camera)
+- [Picamera2 manual](https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf)
+
+### ROS 2
+- [apriltag_ros](https://github.com/christianrauch/apriltag_ros): an existing ROS 2 AprilTag node that publishes poses on /tf and a detections topic
+- [tf2 (coordinate frames)](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html)
+- [REP 103: ROS frame conventions](https://www.ros.org/reps/rep-0103.html)
 
 ## Telemetry
 ### Hardware
