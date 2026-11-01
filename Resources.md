@@ -27,10 +27,6 @@ This page holds links to external resources we have personally found useful. Do 
 - [Steps to CV Project](https://docs.ultralytics.com/guides/steps-of-a-cv-project) - Article/Video explaining how to take on a CV project
 
 ## Telemetry
-- [Mavlink Developer Guide](https://mavlink.io/en/)
-- [PX4 uORB Message Reference](https://docs.px4.io/main/en/msg_docs/index)
-
-
 ### Hardware
 - Aircraft docking board: [Adafruit QT Py RP2040](https://www.adafruit.com/product/4900) ([PiShop Canada](https://www.pishop.ca/product/adafruit-qt-py-rp2040/))
 - LoRa radio (aircraft and each robot): [Adafruit RFM95W 915 MHz breakout](https://www.adafruit.com/product/3072) ([PiShop Canada](https://www.pishop.ca/product/adafruit-rfm95w-lora-radio-transceiver-breakout-868-or-915-mhz-radiofruit/))
