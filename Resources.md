@@ -30,6 +30,36 @@ This page holds links to external resources we have personally found useful. Do 
 - [Mavlink Developer Guide](https://mavlink.io/en/)
 - [PX4 uORB Message Reference](https://docs.px4.io/main/en/msg_docs/index)
 
+
+### Hardware
+- Aircraft docking board: [Adafruit QT Py RP2040](https://www.adafruit.com/product/4900) ([PiShop Canada](https://www.pishop.ca/product/adafruit-qt-py-rp2040/))
+- LoRa radio (aircraft and each robot): [Adafruit RFM95W 915 MHz breakout](https://www.adafruit.com/product/3072) ([PiShop Canada](https://www.pishop.ca/product/adafruit-rfm95w-lora-radio-transceiver-breakout-868-or-915-mhz-radiofruit/))
+- Antenna (82 mm wire) and RFM95W wiring guide: [Adafruit assembly guide](https://learn.adafruit.com/adafruit-rfm69hcw-and-rfm9x-lora-packet-radio-breakouts/assembly)
+- Robot computer: [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/)
+- Flight controller: [ARK ARKV6X-RT](https://docs.px4.io/main/en/flight_controller/ark_v6xrt)
+- Carrier board: [ARK Pixhawk Autopilot Bus (PAB)](https://docs.arkelectron.com/products/flight-controller/ark-pixhawk-autopilot-bus-carrier) and its [pinout](https://docs.arkelectron.com/products/flight-controller/ark-pixhawk-autopilot-bus-carrier/pinout) (TELEM2 is the RP2040 link)
+- Aircraft telemetry radio: [MicoAir LR900](https://micoair.com/radio_telemetry_lr900f/)
+
+### MAVLink messages the RP2040 reads from PX4
+All are in the [MAVLink common message set](https://mavlink.io/en/messages/common.html).
+- [HEARTBEAT](https://mavlink.io/en/messages/common.html#HEARTBEAT): also carries the armed flag
+- [GPS_RAW_INT](https://mavlink.io/en/messages/common.html#GPS_RAW_INT): GPS fix type, using the [GPS_FIX_TYPE](https://mavlink.io/en/messages/common.html#GPS_FIX_TYPE) values (RTK float and fixed)
+- [GLOBAL_POSITION_INT](https://mavlink.io/en/messages/common.html#GLOBAL_POSITION_INT): position and ground speed
+- [EXTENDED_SYS_STATE](https://mavlink.io/en/messages/common.html#EXTENDED_SYS_STATE): landed state, using the [MAV_LANDED_STATE](https://mavlink.io/en/messages/common.html#MAV_LANDED_STATE) values
+- [STATUSTEXT](https://mavlink.io/en/messages/common.html#STATUSTEXT): possible way to log LOAD_COMPLETE to PX4
+- [MAV_CMD_SET_MESSAGE_INTERVAL](https://mavlink.io/en/messages/common.html#MAV_CMD_SET_MESSAGE_INTERVAL): how a device asks PX4 for a message at a set rate
+
+### How PX4 handles MAVLink
+- [MAVLink Messaging in PX4](https://docs.px4.io/main/en/mavlink/)
+- [Streaming MAVLink messages](https://docs.px4.io/main/en/mavlink/streaming_messages.html): which messages PX4 sends and how fast
+- [MAVLink peripherals](https://docs.px4.io/main/en/peripherals/mavlink_peripherals.html): setting up a MAVLink connection on a serial port such as TELEM2
+- [PX4 message docs](https://docs.px4.io/main/en/msg_docs/)
+- [MAVLink guide](https://mavlink.io/en/)
+
+### Simulation and robot software
+- [PX4 simulation](https://docs.px4.io/main/en/simulation/)
+- [ROS 2 topics concept page](https://docs.ros.org/en/rolling/Concepts/Basic/About-Topics.html) (Rolling docs; use the page for our ROS 2 version)
+
 ## Simulation
 - [PX4 Gazebo Simulation](https://docs.px4.io/main/en/sim_gazebo_gz/)
 - [Getting Started with Gazebo](https://gazebosim.org/docs/latest/getstarted/)
