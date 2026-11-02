@@ -1,7 +1,7 @@
 A need-to-know summary of the competition rules and scoring that actually shape what we're building, to get the picture without reading the full Conops.
  
 ## Mission at a Glance
-### SAE Aero Design West - Van Nuys, California
+### SAE Aero Design East
 - 4 sequential segments: **Conventional Takeoff → Payload Delivery → Payload Capture → Return to Base (RTB)**.
 - Each segment can be attempted autonomously or manually. Autonomy scores far more (see below).
 - Max mission time: **4 minutes**. Faster completion earns a time bonus.
