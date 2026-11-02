@@ -1,7 +1,4 @@
 # Payload Autonomy Design Guide
-
-Nov 1, 2026 · @Liam
-
 ## Overview
 
 Two identical wheeled robots ride on the drone, drive themselves off it onto the Designated Landing Zone (DLZ), and later drive back on, with no human input. The drone itself is only a flight controller flying a GNSS waypoint mission; the autonomy work lives in the payload robots and in the messages passed between them and the aircraft.
