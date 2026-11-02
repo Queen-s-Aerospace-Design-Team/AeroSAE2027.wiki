@@ -24,7 +24,7 @@ Each payload is a small autonomous robot: it listens to the aircraft over radio,
 
 ### One mission cycle
 
-&#91;embedded content: mission cycle · first run and later run, one shared takeoff\]
+<img width="836" height="338" alt="image" src="https://github.com/user-attachments/assets/4f56c160-2bd4-4b74-90b7-c79061b0f83c" />
 
 Three telemetry messages gate this cycle: start moving, confirmed docked, and stop on the DLZ. The two payloads run different state machines (exit-and-clear versus approach-and-climb), so a deliberate hold keeps the staged payload still until the first has cleared the path.
 
