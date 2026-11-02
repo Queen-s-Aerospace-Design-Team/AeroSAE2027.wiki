@@ -30,7 +30,8 @@ Three telemetry messages gate this cycle: start moving, confirmed docked, and st
 
 ## How the pieces talk to each other
 
-&#91;embedded content: system architecture · drone, two payload links, one payload in detail\]
+<img width="825" height="565" alt="image" src="https://github.com/user-attachments/assets/4d605250-f195-430c-9aa8-b84bb9a845de" />
+
 
 The docking MCU relays flight-controller and latch-sensor state to each payload over that payload's own link. On each payload, the Pi 5 decides and the microcontroller drives. Both links run two-way, and the exact message plan is being confirmed with electrical.
 
