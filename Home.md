@@ -8,6 +8,7 @@ Welcome to the AeroSAE2027 software wiki. For getting your dev environment set u
 - [Competition Report Summary](https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Competition-Report-Summary) - Summary of what the competition report requirements
 - [Payload Overview](https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Payload-Overview) - Initial plans w/ payload
 - [Common Sources of Pain](https://github.com/Queen-s-Aerospace-Design-Team/AeroSAE2027/wiki/Common-sources-of-pain) - Issues often faced
+- [BOM](https://github.com/user-attachments/files/34395815/Final_SAE_BOM_v2.xlsx) - Most recent BOM for everything
 
  
 *Have something worth documenting that isn't covered here? Let one of the execs know!*
