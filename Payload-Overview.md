@@ -4,6 +4,9 @@ That autonomy is where the points are. Under the 2027 SAE rules an autonomous Pa
 
 This guide describes the working design, how the pieces fit together, and what each of the six subteams builds. Inside each subteam's scope, the details are still open; the overall shape below is the working plan.
 
+## Current Design
+https://queensaerospace.onshape.com/documents/7325477a9635199869ee6e46/w/db983fb08a181a9e9333240f/e/23062bae497ad6c9dcdc917f?aa=true
+
 ## The proposed solution
 
 Each payload is a small autonomous robot: it listens to the aircraft over radio, drives off the ramp when the drone lands, and drives back on when its turn comes. The drone stays simple (a flight controller, a ramp, and a light interface board), and everything that needs intelligence rides on the payloads.
