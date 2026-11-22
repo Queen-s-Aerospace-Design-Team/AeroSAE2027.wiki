@@ -15,12 +15,12 @@ Each payload is a small autonomous robot: it listens to the aircraft over radio,
 
 | Function | On the drone | On each payload (×2, identical) |
 | --- | --- | --- |
-| Compute | Flight controller (PX4) flying GNSS waypoints from QGroundControl; docking interface MCU (RP2040, \~2.2 g) | Raspberry Pi 5 running ROS2 nodes and AprilTag detection; payload-side RP2040 docking MCU |
-| Low-level control | Flight controller drives the rear ramp actuator | Microcontroller driving the wheels&#32; |
-| Sensing | TBD | Camera, IMU, line-following sensor, latch sensor |
+| Compute | Flight controller (PX4) flying GNSS waypoints from QGroundControl; docking interface MCU (RP2040, \~2.2 g) | Raspberry Pi 5 running ROS2 nodes and AprilTag detection; ESP32 as the payload MCU |
+| Low-level control | Flight controller drives the rear ramp actuator | ESP32 driving the wheels |
+| Sensing | Benewake TFmini-S lidar (landing height; still under review) | Camera, IMU, line-following sensor, latch sensor, STMicroelectronics VL53L9 lidar |
 | Localization | AprilTags on the airframe | Marker pose, IMU, and DLZ line-following combined |
-| Radio | Two telemetry radios, one dedicated link per payload | One MicoAir LR900-A 915 MHz radio on its dedicated link |
-| Power | Drone's 4S pack | Own small LiPo, independent of the drone |
+| Radio | Two telemetry radios, one dedicated link per payload | One MicoAir LR900-A 915 MHz radio on its dedicated link, wired to the ESP32 |
+| Power | Drone's 4S pack | Own small LiPo, independent of the drone; only the ESP32 and radio stay powered while asleep |
 
 ### One mission cycle
 
@@ -28,12 +28,33 @@ Each payload is a small autonomous robot: it listens to the aircraft over radio,
 
 Three telemetry messages gate this cycle: start moving, confirmed docked, and stop on the DLZ. The two payloads run different state machines (exit-and-clear versus approach-and-climb), so a deliberate hold keeps the staged payload still until the first has cleared the path.
 
+### Payload sleep logic
+
+A payload spends most of the mission idle, so it sleeps to save its own small LiPo. The ESP32 is the one part that never sleeps: it is always powered and always connected to the radio module, so the payload can hear the aircraft at any time. Everything else (Raspberry Pi 5, camera, IMU, line-following sensor, lidar and motor driver) is switched off while the payload sleeps.
+
+- **Always on:** ESP32 and the LR900-A radio, listening on the payload's dedicated link.
+- **Off while asleep:** Pi 5, camera, IMU, line-following sensor, lidar, motor driver.
+- **Wake:** the ESP32 receives the start-moving message over the radio, switches the rest of the electronics on, and the Pi 5 boots and takes over deciding while the ESP32 keeps driving the wheels and the radio link.
+- **Sleep:** once the payload has finished its move (confirmed docked, or stopped on the DLZ), the ESP32 powers the rest back down and returns to listening.
+
+Because the Pi 5 has to boot after a wake message, the start-moving message needs to arrive early enough to cover that boot time. The exact wake and sleep triggers and the power-switching hardware are still being confirmed with electrical and telemetry.
+
+### Lidar
+
+Each payload carries an STMicroelectronics VL53L9 lidar (STEVAL-VL53L9). The BOM lists its job as helping the camera with depth perception. The camera plus AprilTags gives marker pose, but a time-of-flight depth reading adds a direct distance measurement that does not depend on tag visibility or lighting. That helps the payload:
+
+- Confirm how far it is from the ramp and airframe on approach, and cross-check the distance from AprilTag pose.
+- Detect the ramp edge and climb, as another input alongside IMU tilt and the contact switch for the "on the ramp" decision.
+- Detect another payload or obstacle in its path, which supports the interlock that keeps the staged payload still until the first has cleared.
+
+The lidar is powered down with the rest of the payload electronics while it sleeps, and comes up on wake. Note the VL53L9 is marked out of stock in the BOM, so a substitute may be needed. The drone also carries a Benewake TFmini-S lidar as a landing height sensor; the BOM questions whether it is needed given RTK and the barometer.
+
 ## How the pieces talk to each other
 
 <img width="825" height="565" alt="image" src="https://github.com/user-attachments/assets/4d605250-f195-430c-9aa8-b84bb9a845de" />
 
 
-The docking MCU relays flight-controller and latch-sensor state to each payload over that payload's own link. On each payload, the Pi 5 decides and the microcontroller drives. Both links run two-way, and the exact message plan is being confirmed with electrical.
+The docking MCU relays flight-controller and latch-sensor state to each payload over that payload's own link. On each payload, the ESP32 holds the radio link, the Pi 5 decides and the ESP32 drives. Both links run two-way, and the exact message plan is being confirmed with electrical.
 
 ## Perception
 
@@ -44,11 +65,12 @@ Perception tells each payload where the aircraft and ramp are, by detecting Apri
 - AprilTag marker layout on the airframe: how many tags, and where, so orientation is recoverable from any approach angle
 - Camera calibration (intrinsics and distortion), which pose accuracy depends on more than the detection algorithm
 - The detection and pose-estimation pipeline on the Pi 5, including latency and reliability
+- Fusing the VL53L9 lidar depth with tag pose to help detect the ramp and aircraft
 - Getting pose out to navigation and mission control reliably (the cross-system comms)
 
 **Gives and gets**
 
-- Gets: camera frames and the calibration
+- Gets: camera frames, lidar depth readings and the calibration
 - Gives: marker pose relative to the payload, and the visual "on the ramp" signal that is combined with IMU tilt and the contact switch
 
 ## Simulation
@@ -63,7 +85,7 @@ Simulation lets the team test the payload's docking, ramp and DLZ logic in Gazeb
 
 **Gives and gets**
 
-- Gets: chassis geometry and sensor mount positions once they are fixed, and the state machines from Pi↔Arduino and Perception to run against
+- Gets: chassis geometry and sensor mount positions once they are fixed, and the state machines from Pi↔ESP32 and Perception to run against
 - Gives: a place to test every other subteam's logic early, and a regression fixture that stays in use through competition
 
 ## Telemetry
@@ -81,19 +103,20 @@ Telemetry is the radio link that lets the aircraft and the payloads act as one s
 - Gets: flight controller state (landed or not), latch sensor state, and commands from the payload state machines
 - Gives: the triggers that tell a payload when to move, when it is docked, and when to stop
 
-## Pi↔Arduino communication and motor control
+## Pi↔ESP32 communication and motor control
 
-This subteam makes the payload move. The Raspberry Pi 5 decides what to do; the microcontroller carries it out with the steady timing that driving wheels needs, and the link between them has to be reliable in both directions.
+This subteam makes the payload move. The Raspberry Pi 5 decides what to do; the ESP32 carries it out with the steady timing that driving wheels needs, and the link between them has to be reliable in both directions.
 
 **Owns**
 
-- The Arduino↔Pi serial bridge: motor and state commands one way, sensor readback the other
+- The ESP32↔Pi serial bridge: motor and state commands one way, sensor readback the other
+- The payload sleep logic: the ESP32 stays on with the radio, and powers the rest of the payload up on the wake message and down again when the move is done
 - Differential-drive control of the two driven wheels (servos or DC motors), bench-tested in isolation from camera and telemetry
 - The payload's state machines, including the two-payload interlock that keeps the staged payload still until the first has cleared the path
 
 **Gives and gets**
 
-- Gets: marker pose from Perception, line position from Line-following, and start, docked and stop messages from Telemetry
+- Gets: marker pose and lidar depth from Perception, line position from Line-following, and start, docked and stop messages from Telemetry
 - Gives: wheel motion, the docked and on-ramp confirmations, and the commands to raise or lower the ramp
 
 ## Line-following
@@ -108,7 +131,7 @@ Line-following gives the payload a dependable way to know where it is on the DLZ
 **Gives and gets**
 
 - Gets: the line sensor reading on the payload
-- Gives: a position cue on the DLZ that Pi↔Arduino combines with marker pose and IMU
+- Gives: a position cue on the DLZ that Pi↔ESP32 combines with marker pose and IMU
 
 ## Waypoint navigation and remote calibration
 
@@ -121,7 +144,7 @@ This subteam owns the aircraft side of the mission and keeps every sensor trustw
 
 **Gives and gets**
 
-- Gets: payload commands arriving through Telemetry, and calibration targets from Perception and Pi↔Arduino
+- Gets: payload commands arriving through Telemetry, and calibration targets from Perception and Pi↔ESP32
 - Gives: the flight controller state that triggers the whole drop-off sequence, and calibrated sensors ahead of every flight test
 
 ## 
