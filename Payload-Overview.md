@@ -19,7 +19,7 @@ Each payload is a small autonomous robot: it listens to the aircraft over radio,
 | Low-level control | Flight controller drives the rear ramp actuator | ESP32 driving the wheels |
 | Sensing | Benewake TFmini-S lidar (landing height; still under review) | Camera, IMU, line-following sensor, latch sensor, STMicroelectronics VL53L9 lidar |
 | Localization | AprilTags on the airframe | Marker pose, IMU, and DLZ line-following combined |
-| Radio | Two telemetry radios, one dedicated link per payload | One MicoAir LR900-A 915 MHz radio on its dedicated link, wired to the ESP32 |
+| Radio | Two telemetry radios, one dedicated link per payload | One RFM95W 915 MHz radio on its dedicated link, wired to the ESP32 |
 | Power | Drone's 4S pack | Own small LiPo, independent of the drone; only the ESP32 and radio stay powered while asleep |
 
 ### One mission cycle
@@ -32,7 +32,7 @@ Three telemetry messages gate this cycle: start moving, confirmed docked, and st
 
 A payload spends most of the mission idle, so it sleeps to save its own small LiPo. The ESP32 is the one part that never sleeps: it is always powered and always connected to the radio module, so the payload can hear the aircraft at any time. Everything else (Raspberry Pi 5, camera, IMU, line-following sensor, lidar and motor driver) is switched off while the payload sleeps.
 
-- **Always on:** ESP32 and the LR900-A radio, listening on the payload's dedicated link.
+- **Always on:** ESP32 and the RFM95W radio, listening on the payload's dedicated link.
 - **Off while asleep:** Pi 5, camera, IMU, line-following sensor, lidar, motor driver.
 - **Wake:** the ESP32 receives the start-moving message over the radio, switches the rest of the electronics on, and the Pi 5 boots and takes over deciding while the ESP32 keeps driving the wheels and the radio link.
 - **Sleep:** once the payload has finished its move (confirmed docked, or stopped on the DLZ), the ESP32 powers the rest back down and returns to listening.
